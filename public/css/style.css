@@ -1,0 +1,1222 @@
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+.navbar {
+    background-color: #ffffff;
+}
+
+.hero {
+    background-color: #fff7f4;
+    padding: 80px 0;
+    padding-top: 40px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #8E1B20;
+}
+
+.hero span {
+    color: #ff7221;
+}
+
+.hero img {
+    width: 110%;
+    transform: translateX(-20px);
+}
+
+.company-label {
+    display: inline-block;
+    background-color: #fff0e5;
+    border: 0.5px solid #F05A2C;
+    color: #F05A2C;
+    padding: 6px 14px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+
+}
+
+.btn-orange {
+    background-color: #F05A2C;
+    color: white;
+}
+
+.btn-orange:hover {
+    background-color: #dc6525;
+    color: white;
+}
+
+.navbar {
+    padding: 15px 0;
+}
+
+.navbar-brand img {
+    object-fit: contain;
+}
+
+.navbar-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-link {
+    color: #777 !important;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    width: 0;
+    height: 2px;
+    background-color: #F05A2C;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #f47b35 !important;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.button-group {
+    display: flex;
+    gap: 20px;
+}
+
+.btn-orange {
+    background-color: #F05A2C;
+    color: white;
+    border: 1px solid #F05A2C;
+    border-radius: 20px;
+    padding: 10px 25px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-orange11 {
+    background-color: #F05A2C;
+    color: white;
+    border: 2px solid #F05A2C;
+    border-radius: 20px;
+    padding: 15px 35px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-orange22 {
+    background-color: #fff7f4;
+    color: #8E1B20;
+    border: 2px solid #8E1B20;
+    border-radius: 20px;
+    padding: 15px 35px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-orange:hover {
+    background-color: #ff4314;
+    color: white;
+    border-color: #ff4314;
+    transform: translateY(-2px);
+}
+
+.btn-orange11:hover {
+    background-color: #ff4314;
+    color: white;
+    border-color: #ff4314;
+    transform: translateY(-2px);
+}
+
+.btn-orange22:hover {
+    background-color: #8E1B20;
+    color: #fff7f4;
+    border-color: #8E1B20;
+    transform: translateY(-2px);
+}
+
+#tentang {
+    background-color: #ffffff;
+}
+
+.section-label {
+    display: inline-block;
+    color: #e96418;
+    background: #fff0e5;
+    border: 1px solid #e96418;
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.section-title {
+    color: #8E1B20;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.mt-5 {
+    margin-top: 5rem !important;
+}
+
+.section-description {
+    color: #777777;
+    font-size: 15px;
+    font-weight: 400;
+    max-width: 100%;
+    margin: 0 auto;
+    line-height: 1.8;
+    white-space: nowrap;
+}
+
+.problem-card {
+    background-color: #ffffff;
+    color: #d51d1d;
+    border: 2px solid #d51d1d;
+    padding: 30px 25px;
+    border-radius: 15px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.solution-card {
+    background-color: #ffffff;
+    color: #27b736;
+    border: 2px solid #27b736;
+    padding: 30px 25px;
+    border-radius: 15px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.problem-card h5,
+.solution-card h5 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.problem-card p,
+.solution-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+.problem-card:hover {
+    background-color: #d51d1d;
+    color: #ffffff;
+}
+
+.solution-card:hover {
+    background-color: #27b736;
+    color: #ffffff;
+}
+
+#tentang {
+    scroll-margin-top: 50px;
+}
+
+.mengapa-mki {
+    background-color: #fff7f4;
+}
+
+.alasan-card {
+    background-color: #ffffff;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid transparent;
+    max-width: 340px;
+    margin: 0 auto;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.alasan-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.alasan-content {
+    padding: 25px 20px;
+    text-align: center;
+}
+
+.alasan-content h5 {
+    color: #8E1B20;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.alasan-content p {
+    color: #777777;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+.alasan-card:hover {
+    transform: translateY(-6px);
+    border-color: #8E1B20;
+    box-shadow: 0 8px 20px rgba(142, 27, 32, 0.12);
+}
+
+#mengapamki {
+    scroll-margin-top: 120px;
+}
+
+
+.footer-mki {
+    background-color: #F05A2C;
+    color: #ffffff;
+}
+
+.cara-gabung {
+    background-color: #ffffff;
+    min-height: 75vh;
+}
+
+.langkah-card {
+    background-color: #ffffff;
+    padding: 25px 20px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #eeeeee;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.nomor-langkah {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 auto 22px;
+}
+
+.nomor-marun {
+    background-color: #8e1b20;
+}
+
+.nomor-oranye {
+    background-color: #f05a2c;
+}
+
+.langkah-card h5 {
+    color: #7f1515;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.langkah-card p {
+    color: #777777;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+.langkah-card:hover {
+    transform: translateY(-5px);
+    border-color: #7f1515;
+    box-shadow: 0 8px 20px rgba(127, 21, 21, 0.12);
+}
+
+p.judul-cara-gabung {
+    color: #7f1515;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+p.deskripsi-langkah {
+    color: #777777;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+.konsultasi-wrapper {
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.btn-konsultasi {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #f05a2c;
+    border: 2px solid #f05a2c;
+    padding: 20px 45px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.btn-konsultasi:hover {
+    background-color: #f05a2c;
+    color: #ffffff;
+    border-color: #f05a2c;
+    box-shadow: 0 5px 15px rgba(240, 90, 44, 0.2);
+}
+
+.panah-konsultasi {
+    display: flex;
+    justify-content: center;
+    margin-top: -15px;
+}
+
+.panah-konsultasi span {
+    width: 25px;
+    height: 25px;
+    border-right: 6px solid #f05a2c;
+    border-bottom: 6px solid #f05a2c;
+    transform: rotate(45deg);
+    animation: panahTurun 1s ease-in-out infinite;
+}
+
+@keyframes panahTurun {
+    0%, 100% {
+        transform: translateY(-8px) rotate(45deg);
+    }
+
+    50% {
+        transform: translateY(8px) rotate(45deg);
+    }
+}
+
+
+/* ========================================
+   KATALOG BRAND KEMITRAAN MKI
+======================================== */
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+.navbar-mki {
+    z-index: 1030;
+}
+
+.navbar-mki .nav-link {
+    color: #555;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0 7px;
+    transition: color 0.25s ease;
+}
+
+.navbar-mki .nav-link:hover,
+.navbar-mki .nav-link.active {
+    color: #f47b35;
+}
+
+.catalog-header {
+    background: #fff7f4;
+    padding: 65px 0 70px;
+    text-align: center;
+}
+
+.catalog-header h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 800;
+    color: #7f1515;
+    margin: 20px 0 14px;
+}
+
+.catalog-header p {
+    color: #777;
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.section-label {
+    display: inline-block;
+    background: #fff0e5;
+    color: #e96418;
+    border: 1px solid #f4b18d;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.category-filter {
+    position: sticky;
+    top: 85px;
+    z-index: 1020;
+    background: #fff;
+    border-bottom: 1px solid #f0e7e3;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    padding: 16px 0;
+
+}
+
+.category-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.category-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid #eadbd5;
+    border-radius: 30px;
+    padding: 9px 14px;
+    color: #555;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.category-filter-btn span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    background: #f7eee9;
+    color: #7f1515;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.category-filter-btn:hover,
+.category-filter-btn.active {
+    background: #f05a2c;
+    border-color: #f05a2c;
+    color: #fff;
+}
+
+.category-filter-btn:hover span,
+.category-filter-btn.active span {
+    background: #fff;
+    color: #f05a2c;
+}
+
+.catalog-section {
+    padding: 48px 0 80px;
+    background: #fff;
+}
+
+.brand-item {
+    transition: opacity 0.25s ease;
+}
+
+.brand-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #eee5e1;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.brand-card:hover {
+    transform: translateY(-6px);
+    border-color: #f4a17e;
+    box-shadow: 0 13px 30px rgba(127, 21, 21, 0.10);
+}
+
+.brand-image-link {
+    display: block;
+    text-decoration: none;
+}
+
+.brand-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #fff;
+}
+
+.brand-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.brand-card:hover .brand-image img {
+    transform: scale(1.06);
+}
+
+.brand-image-category {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    max-width: calc(100% - 28px);
+    background: rgba(25, 25, 25, 0.76);
+    color: #fff;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.brand-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.brand-content h5 {
+    color: #7f1515;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.5;
+    margin: 0 0 10px;
+}
+
+.brand-description {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+    margin: 0 0 18px;
+}
+
+.brand-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.brand-features span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    background: #fff7f4;
+    border: 1px solid #f2e2dc;
+    color: #654744;
+    padding: 7px 5px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.brand-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.btn-orange1,
+.btn-orange2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 14px;
+    border: 2px solid;
+    border-radius: 20px;
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    transition: all 0.25s ease;
+}
+
+.btn-orange1 {
+    background: #f05a2c;
+    color: #fff;
+    border-color: #f05a2c;
+}
+
+.btn-orange1:hover {
+    background: #ff4314;
+    color: #fff;
+    border-color: #ff4314;
+    transform: translateY(-2px);
+}
+
+.btn-orange2 {
+    background: #fff7f4;
+    color: #8e1b20;
+    border-color: #8e1b20;
+}
+
+.btn-orange2:hover {
+    background: #8e1b20;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.empty-state {
+    padding: 50px 20px;
+    text-align: center;
+    color: #777;
+}
+
+.empty-state h5 {
+    color: #7f1515;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* ========================================
+   DETAIL KEMITRAAN MKI
+======================================== */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    background: #fff;
+}
+
+.navbar {
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+}
+
+.navbar-brand img {
+    height: 45px;
+    width: auto;
+}
+
+.navbar .nav-link {
+    color: #555;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 8px;
+}
+
+.navbar .nav-link:hover {
+    color: #f47b35;
+}
+
+.btn-mki {
+    display: inline-block;
+    background: #f47b35;
+    color: #fff;
+    border: 1px solid #f47b35;
+    border-radius: 30px;
+    padding: 10px 22px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-mki:hover {
+    background: #fff;
+    color: #f47b35;
+}
+
+.detail-header {
+    background: #f8f3eb;
+    padding: 65px 0;
+}
+
+.breadcrumb-text {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.breadcrumb-text a {
+    color: #F05A2C;
+    text-decoration: none;
+}
+
+.section-label {
+    display: inline-block;
+    color: #F05A2C;
+    background: #fff0e5;
+    border: 1px solid #f5c6a5;
+    border-radius: 30px;
+    padding: 7px 15px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.brand-title {
+    color: #7f1515;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    margin: 18px 0;
+}
+
+.brand-desc {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.brand-photo {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.05);
+}
+
+.package-section {
+    background: #fff;
+    padding: 55px 0 80px;
+}
+
+.package-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.package-heading h2 {
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 700;
+    margin: 16px 0 10px;
+    color: #8e1b20;
+}
+
+.package-heading p {
+    font-size: 13px;
+    color: #777;
+}
+
+.package-card {
+    height: 100%;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px rgba(0,0,0,.05);
+    transition: .25s;
+}
+
+.package-card:hover {
+    transform: translateY(-5px);
+    border-color: #F05A2C;
+    box-shadow: 0 12px 28px rgba(0,0,0,.09);
+}
+
+.package-photo {
+    height: 210px;
+    padding: 15px;
+    background: #faf8f5;
+}
+
+.package-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.package-body {
+    padding: 22px;
+}
+
+.package-name {
+    color: #8e1b20;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.saving-label {
+    display: inline-block;
+    background: #fff0e5;
+    color: #e96418;
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.old-price {
+    color: #999;
+    font-size: 13px;
+    text-decoration: line-through;
+}
+
+.new-price {
+    color: #f47b35;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.package-desc {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.8;
+    min-height: 65px;
+}
+
+.benefit-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 20px 0 12px;
+}
+
+.benefit-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 25px;
+}
+
+.benefit-list li {
+    display: flex;
+    gap: 9px;
+    font-size: 11px;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.benefit-list li span {
+    color: #2c9b62;
+    font-weight: 700;
+}
+
+.btn-package {
+    display: block;
+    text-align: center;
+    width: 100%;
+    border-radius: 30px;
+    background: #ff7146;
+    color: #fff;
+    border: 1px solid #ff7146;
+    padding: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.btn-package:hover {
+    background: #fff;
+    color: #F05A2C;
+}
+
+.empty-package {
+    text-align: center;
+    color: #777;
+    padding: 35px 15px;
+}
+
+footer {
+    background: #f32d0e;
+    color: #fff;
+    padding: 25px 0;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* ========================================
+   HERO DETAIL KEMITRAAN
+======================================== */
+
+.detail-hero {
+    background: #fff7f4;
+    padding: 38px 0 45px;
+    overflow: hidden;
+}
+
+.detail-brand-label {
+    display: inline-block;
+    background: #ffffff;
+    border: 1px solid #ffe4c7;
+    color: #F05A2C;
+    padding: 9px 16px;
+    border-radius: 40px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.detail-hero-title {
+    font-size: clamp(29px, 3.5vw, 46px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+    font-weight: 800;
+}
+
+.detail-hero-title span {
+    display: block;
+    color: #c91f24;
+}
+
+.detail-hero-description {
+    color: #526078;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 26px;
+    line-height: 1.9;
+    max-width: 700px;
+}
+
+.detail-hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.detail-btn-primary,
+.detail-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 13px 24px;
+    border: 2px solid #f45124;
+    border-radius: 40px;
+    text-decoration: none;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.detail-btn-primary {
+    background: #f45124;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(244, 81, 36, 0.15);
+}
+
+.detail-btn-primary:hover {
+    background: #d94118;
+    border-color: #d94118;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.detail-btn-secondary {
+    background: #fff7f4;
+    color: #8e1b20;
+    border-color: #8e1b20;
+}
+
+.detail-btn-secondary:hover {
+    background: #8e1b20;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.detail-hero-image {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detail-hero-image img {
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    max-height: 460px;
+    object-fit: contain;
+}
+
+#paket-kemitraan {
+    scroll-margin-top: 70px;
+}
+
+/* ========================================
+   KARTU PILIHAN PAKET KEMITRAAN
+======================================== */
+
+.package-card {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #dce3ed;
+    border-radius: 15px;
+    padding: 22px 18px 20px;
+    overflow: visible;
+    transition: none;
+}
+
+.package-card:hover {
+    transform: none;
+}
+
+.package-card.popular {
+    border: 1.5px solid #F05A2C;
+}
+
+.popular-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    width: max-content;
+    min-width: 145px;
+    max-width: calc(100% - 12px);
+    padding: 7px 20px;
+    border-radius: 30px;
+    background: #F05A2C;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.package-photo {
+    width: 100%;
+    height: 260px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.package-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    background: #fff;
+}
+
+.package-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    background: #fff;
+}
+
+.package-name {
+    margin-top: 12px;
+}
+
+.package-card .btn-ambil-paket {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 43px;
+    margin-top: auto;
+    padding: 10px 14px;
+    border: 1.5px solid #F05A2C;
+    border-radius: 30px;
+    background: #fff;
+    color: #F05A2C;
+    text-decoration: none;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    transition: transform 0.25s ease;
+}
+
+.package-card.popular .btn-ambil-paket {
+    background: #F05A2C;
+    color: #fff;
+}
+
+.package-card .btn-ambil-paket:hover {
+    transform: translateY(-3px);
+}
+
+.package-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.package-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.benefit-list {
+    margin-bottom: 22px;
+}
+
+.btn-package {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 43px;
+    margin-top: auto;
+    flex-shrink: 0;
+}
