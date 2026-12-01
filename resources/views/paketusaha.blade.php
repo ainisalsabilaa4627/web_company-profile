@@ -18,7 +18,7 @@
             </a>
             <div class="navbar-nav mx-auto">
                 <a href="/" class="nav-link">Beranda</a>
-                <a href="/#mengapamki" class="nav-link">Megapa MKI</a>
+                <a href="/#mengapamki" class="nav-link">Mengapa MKI</a>
                 <a href="{{ url('/paket-usaha') }}" class="nav-link">Paket Usaha</a>
                 <a href="{{ url('/caragabung') }}" class="nav-link">Cara Bergabung</a>
             </div>
