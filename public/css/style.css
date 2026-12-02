@@ -1220,3 +1220,435 @@ footer {
     margin-top: auto;
     flex-shrink: 0;
 }
+
+
+/* ========================================
+   LOGIN ADMINISTRATOR MKI
+======================================== */
+
+.admin-login-page {
+    min-height: 100vh;
+    background-color: #fff7f4;
+    font-family: 'Poppins', sans-serif;
+}
+
+.admin-login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+}
+
+.admin-login-card {
+    width: 100%;
+    max-width: 360px;
+    background: #ffffff;
+    border: 1px solid #f5d5c6;
+    border-top: 4px solid #F05A2C;
+    border-radius: 13px;
+    padding: 27px 30px 23px;
+    box-shadow: 0 8px 25px rgba(142, 27, 32, 0.10);
+}
+
+.admin-login-logo {
+    width: auto;
+    height: 52px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.admin-login-title {
+    color: #8E1B20;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.admin-login-subtitle {
+    color: #888888;
+    font-size: 11px;
+    margin-bottom: 23px;
+}
+
+.admin-login-form label {
+    color: #444444;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.admin-login-input {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    border: 1px solid #e5d8d2;
+    border-radius: 7px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.admin-login-input:focus {
+    border-color: #F05A2C;
+    box-shadow: 0 0 0 3px rgba(240, 90, 44, 0.10);
+}
+
+.admin-login-button {
+    width: 100%;
+    padding: 10px;
+    background: #F05A2C;
+    color: #ffffff;
+    border: 1px solid #F05A2C;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.admin-login-button:hover {
+    background: #dc431f;
+    border-color: #dc431f;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.admin-login-back {
+    display: inline-block;
+    color: #888888;
+    font-size: 11px;
+    text-decoration: none;
+    margin-top: 18px;
+    transition: color 0.3s ease;
+}
+
+.admin-login-back:hover {
+    color: #F05A2C;
+}
+
+.admin-login-alert {
+    font-size: 11px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    margin-bottom: 15px;
+}
+
+
+/* ========================================
+   ADMIN DASHBOARD MKI
+======================================== */
+
+.admin-dashboard-page {
+    font-family: 'Poppins', sans-serif;
+    background: #fff7f4;
+    min-height: 100vh;
+    color: #333;
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.admin-sidebar {
+    width: 245px;
+    min-width: 245px;
+    background: #ffffff;
+    border-right: 1px solid #f1e5df;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 15px;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-height: 100vh;
+}
+
+.admin-sidebar-menu {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.admin-sidebar-brand {
+    text-align: center;
+    padding: 5px 10px 22px;
+    border-bottom: 1px solid #f1e5df;
+    margin-bottom: 20px;
+}
+
+.admin-sidebar-brand img {
+    max-width: 145px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.admin-sidebar-brand p {
+    color: #F05A2C;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 8px 0 0;
+}
+
+.admin-menu-label {
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 12px 10px;
+}
+
+.admin-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 13px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    color: #666;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.admin-menu-link i {
+    font-size: 16px;
+}
+
+.admin-menu-link.active {
+    background: #fff0e5;
+    color: #F05A2C;
+    font-weight: 600;
+}
+
+.admin-menu-link:not(.is-disabled):hover {
+    background: #fff0e5;
+    color: #F05A2C;
+}
+
+.admin-menu-link.is-disabled {
+    color: #999;
+    cursor: default;
+}
+
+.admin-menu-link.is-disabled small {
+    margin-left: auto;
+    color: #b2a39c;
+    font-size: 8px;
+}
+
+/* BAGIAN USER DAN LOGOUT */
+
+.admin-sidebar-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #f1e5df;
+}
+
+.admin-user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.admin-user-info i {
+    font-size: 27px;
+    color: #F05A2C;
+}
+
+.admin-user-info strong {
+    display: block;
+    color: #444;
+    font-size: 11px;
+}
+
+.admin-user-info small {
+    color: #999;
+    font-size: 10px;
+}
+
+.admin-logout-button {
+    width: 100%;
+    padding: 10px 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid #f0d5ca;
+    border-radius: 8px;
+    color: #d9534f;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.admin-logout-button:hover {
+    background: #fff0ed;
+}
+
+/* KONTEN UTAMA */
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-topbar {
+    min-height: 75px;
+    background: #ffffff;
+    border-bottom: 1px solid #f1e5df;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-topbar h5 {
+    color: #8E1B20;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.admin-topbar p {
+    color: #999;
+    font-size: 10px;
+    margin: 4px 0 0;
+}
+
+.admin-topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #555;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.admin-topbar-user i {
+    color: #F05A2C;
+    font-size: 23px;
+}
+
+.admin-content {
+    padding: 30px;
+}
+
+/* JUDUL DASHBOARD */
+
+.admin-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.admin-eyebrow {
+    color: #F05A2C;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.admin-page-heading h1 {
+    color: #8E1B20;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.admin-page-heading p {
+    color: #888;
+    font-size: 11px;
+    margin: 0;
+}
+
+.admin-date {
+    background: #fff0e5;
+    border: 1px solid #f5d0bd;
+    color: #F05A2C;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* STATISTIK */
+
+.admin-stat-card {
+    height: 100%;
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #f1e5df;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(142, 27, 32, 0.04);
+    transition: transform 0.2s ease;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.admin-stat-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0e5;
+    color: #F05A2C;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.admin-stat-info p {
+    color: #888;
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.admin-stat-info h3 {
+    color: #8E1B20;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* INFORMASI DASHBOARD */
+
+.admin-info-card {
+    background: #ffffff;
+    border: 1px solid #f1e5df;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.admin-info-card h6 {
+    color: #8E1B20;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.admin-info-card p {
+    color: #888;
+    font-size: 11px;
+    line-height: 1.8;
+    margin: 0;
+}
