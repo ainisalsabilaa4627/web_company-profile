@@ -51,6 +51,17 @@
     </div>
 @endif
 
+<!-- Pencarian Paket Kemitraan -->
+<div class="mb-3">
+    <input
+        type="text"
+        id="searchInput"
+        class="form-control"
+        placeholder="Cari nama brand atau jenis paket..."
+        autocomplete="off"
+    >
+</div>
+
 <!-- Tabel Paket Kemitraan -->
 <div class="card border-0 shadow-sm">
 
@@ -88,10 +99,10 @@
                 </tr>
             </thead>
 
-            <tbody>
+            <tbody id="paketTableBody">
                 @forelse ($paketKemitraans as $index => $paket)
 
-                    <tr>
+                    <tr class="paket-row">
                         <!-- Nomor -->
                         <td class="px-3">
                             {{ $paketKemitraans->firstItem() + $index }}
@@ -184,10 +195,68 @@
     </div>
 
     <!-- Pagination -->
-    <div class="card-footer bg-white py-3">
+    <div class="card-footer bg-white py-3" id="pagination">
         {{ $paketKemitraans->links('pagination::bootstrap-5') }}
     </div>
 
 </div>
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const tableBody = document.getElementById('paketTableBody');
+    const pagination = document.getElementById('pagination');
+
+    const originalRows = tableBody.innerHTML;
+
+    let typingTimer;
+    let controller;
+
+    searchInput.addEventListener('input', function () {
+        clearTimeout(typingTimer);
+
+        const keyword = this.value.trim();
+
+        if (keyword === '') {
+            if (controller) controller.abort();
+
+            tableBody.innerHTML = originalRows;
+            pagination.style.display = '';
+            return;
+        }
+
+        pagination.style.display = 'none';
+
+        typingTimer = setTimeout(async function () {
+            if (controller) controller.abort();
+
+            controller = new AbortController();
+
+            try {
+                const response = await fetch(
+                    `{{ route('admin.paket-kemitraan.index') }}?search=${encodeURIComponent(keyword)}`,
+                    {
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'text/html'
+                        },
+                        signal: controller.signal
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error('Gagal mengambil data.');
+                }
+
+                const html = await response.text();
+                tableBody.innerHTML = html;
+
+            } catch (error) {
+                if (error.name !== 'AbortError') {
+                    console.error(error);
+                }
+            }
+        }, 300);
+    });
+</script>
 
 @endsection

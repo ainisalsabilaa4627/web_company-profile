@@ -13,16 +13,37 @@ use Illuminate\Support\Str;
 class PaketKemitraanController extends Controller
 {
     // Menampilkan semua data paket kemitraan
-    public function index()
+    public function index(Request $request)
     {
-        $paketKemitraans = PaketKemitraan::with('brand')
+        $query = PaketKemitraan::with('brand')
             ->orderBy('brand_id')
-            ->orderBy('jenis_paket')
-            ->paginate(10);
+            ->orderBy('jenis_paket');
 
-        return view('admin.paket-kemitraan.index', [
-            'paketKemitraans' => $paketKemitraans
-        ]);
+        if ($request->filled('search')) {
+            $search = $request->search;
+
+            $query->where(function ($q) use ($search) {
+                $q->where('jenis_paket', 'like', "%{$search}%")
+                ->orWhereHas('brand', function ($brandQuery) use ($search) {
+                    $brandQuery->where('nama_brand', 'like', "%{$search}%");
+                });
+            });
+
+            // AJAX: tampilkan seluruh hasil pencarian
+            if ($request->ajax()) {
+                $paketKemitraans = $query->get();
+
+                return view(
+                    'admin.paket-kemitraan.partials.table',
+                    compact('paketKemitraans')
+                );
+            }
+        }
+
+        // Tampilan biasa: tetap menggunakan pagination
+        $paketKemitraans = $query->paginate(10)->withQueryString();
+
+        return view('admin.paket-kemitraan.index', compact('paketKemitraans'));
     }
 
     // Menampilkan form tambah paket

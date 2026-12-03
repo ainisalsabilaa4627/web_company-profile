@@ -52,6 +52,17 @@
     </div>
 @endif
 
+<!-- Pencarian Brand -->
+<div class="mb-3">
+    <input
+        type="text"
+        id="searchInput"
+        class="form-control"
+        placeholder="Cari nama, kategori, atau deskripsi brand..."
+        autocomplete="off"
+    >
+</div>
+
 <!-- Tabel Brand -->
 <div class="card border-0 shadow-sm">
 
@@ -99,7 +110,7 @@
 
                 @forelse ($brands as $index => $brand)
 
-                    <tr>
+                    <tr class="brand-row">
 
                         <!-- Nomor -->
                         <td class="px-3">
@@ -211,5 +222,23 @@
     </div>
 
 </div>
+
+<script>
+    document.getElementById('searchInput').addEventListener('input', function () {
+        const keyword = this.value.toLowerCase().trim();
+        const rows = document.querySelectorAll('.brand-row');
+
+        rows.forEach(row => {
+            const nama = row.cells[2].innerText.toLowerCase();
+            const kategori = row.cells[3].innerText.toLowerCase();
+            const deskripsi = row.cells[4].innerText.toLowerCase();
+
+            row.style.display =
+                nama.includes(keyword) ||
+                kategori.includes(keyword) ||
+                deskripsi.includes(keyword) ? '' : 'none';
+        });
+    });
+</script>
 
 @endsection

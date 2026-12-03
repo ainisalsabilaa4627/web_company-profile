@@ -1,4 +1,3 @@
-
 @extends('layouts.admin')
 
 @section('title', 'Data Administrator')
@@ -54,6 +53,17 @@
     </div>
 @endif
 
+<!-- Form Pencarian Administrator -->
+<div class="mb-3">
+    <input
+        type="text"
+        id="searchInput"
+        class="form-control"
+        placeholder="Cari nama atau email administrator..."
+        autocomplete="off"
+    >
+</div>
+
 <!-- Tabel Administrator -->
 <div class="card border-0 shadow-sm">
 
@@ -85,7 +95,6 @@
         <table class="table table-hover align-middle mb-0">
 
             <thead class="table-light">
-
                 <tr>
                     <th class="px-3">No.</th>
                     <th>Nama Administrator</th>
@@ -93,14 +102,13 @@
                     <th>Tanggal Terdaftar</th>
                     <th class="text-center">Aksi</th>
                 </tr>
-
             </thead>
 
             <tbody>
 
                 @forelse ($users as $index => $user)
 
-                    <tr>
+                     <tr class="user-row">
 
                         <!-- Nomor -->
                         <td class="px-3">
@@ -138,21 +146,21 @@
                                 <a href="{{ route('admin.users.edit', $user->id) }}"
                                    class="btn btn-sm btn-outline-primary"
                                    title="Edit Administrator">
-
                                     <i class="bi bi-pencil-square"></i>
-
                                 </a>
 
                                 @if (session('admin_id') != $user->id)
 
                                     <form action="{{ route('admin.users.destroy', $user->id) }}"
-                                        method="POST"
-                                        onsubmit="return confirm('Yakin ingin menghapus administrator ini?')">
+                                          method="POST"
+                                          onsubmit="return confirm('Yakin ingin menghapus administrator ini?')">
 
                                         @csrf
                                         @method('DELETE')
 
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger"
+                                                title="Hapus Administrator">
                                             <i class="bi bi-trash"></i>
                                         </button>
 
@@ -164,9 +172,7 @@
                                             class="btn btn-sm btn-outline-danger"
                                             disabled
                                             title="Tidak bisa menghapus akun sendiri">
-
                                         <i class="bi bi-trash"></i>
-
                                     </button>
 
                                 @endif
@@ -184,7 +190,11 @@
                             <i class="bi bi-inbox fs-1 text-secondary"></i>
 
                             <p class="text-secondary mt-2 mb-0">
-                                Belum ada data administrator.
+                                @if (!empty($search))
+                                    Administrator dengan kata kunci "{{ $search }}" tidak ditemukan.
+                                @else
+                                    Belum ada data administrator.
+                                @endif
                             </p>
 
                         </td>
@@ -206,5 +216,20 @@
     </div>
 
 </div>
+
+<script>
+    document.getElementById('searchInput').addEventListener('input', function () {
+        const keyword = this.value.toLowerCase().trim();
+        const rows = document.querySelectorAll('.user-row');
+
+        rows.forEach(row => {
+            const nama = row.cells[1].innerText.toLowerCase();
+            const email = row.cells[2].innerText.toLowerCase();
+
+            row.style.display =
+                nama.includes(keyword) || email.includes(keyword) ? '' : 'none';
+        });
+    });
+</script>
 
 @endsection

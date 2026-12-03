@@ -12,14 +12,23 @@ use Illuminate\Validation\Rule;
 class UserController extends Controller
 {
     // Menampilkan daftar administrator
-    public function index()
-{
-    $users = User::where('is_admin', 1)
-        ->orderBy('id', 'asc')
-        ->paginate(10);
+    public function index(Request $request)
+    {
+        $search = $request->search;
 
-    return view('admin.users.index', compact('users'));
-}
+        $users = User::where('is_admin', true)
+            ->when($search, function ($query, $search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('admin.users.index', compact('users', 'search'));
+    }
 
     // Menampilkan form tambah administrator
     public function create()
