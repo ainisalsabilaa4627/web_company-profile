@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <title>Laporan Data Administrator</title>
-
     <style>
         body {
             font-family: DejaVu Sans, sans-serif;
@@ -68,19 +67,14 @@
         }
     </style>
 </head>
-
 <body>
-
     <div class="header">
         <h2>PT MASTER KULINER INDONESIA</h2>
         <h3>LAPORAN DATA ADMINISTRATOR</h3>
-        <p>
-            Tanggal Cetak: {{ now()->format('d-m-Y H:i') }}
-        </p>
+        <p>Tanggal Cetak: {{ now()->format('d-m-Y H:i') }}</p>
     </div>
 
     <table>
-
         <thead>
             <tr>
                 <th width="7%">No.</th>
@@ -89,46 +83,26 @@
                 <th width="20%">Tanggal Terdaftar</th>
             </tr>
         </thead>
-
         <tbody>
-
             @forelse ($users as $index => $user)
-
                 <tr>
-                    <td class="center">
-                        {{ $index + 1 }}
-                    </td>
-
-                    <td>
-                        {{ $user->name }}
-                    </td>
-
-                    <td>
-                        {{ $user->email }}
-                    </td>
-
-                    <td class="center">
-                        {{ $user->created_at->format('d-m-Y') }}
-                    </td>
+                    <td class="center">{{ $index + 1 }}</td>
+                    <td>{{ $user->name }}</td>
+                    <td>{{ $user->email }}</td>
+                    <td class="center">{{ $user->created_at->format('d-m-Y') }}</td>
                 </tr>
-
             @empty
-
                 <tr>
                     <td colspan="4" class="center">
                         Belum ada data administrator.
                     </td>
                 </tr>
-
             @endforelse
-
         </tbody>
-
     </table>
 
     <div class="footer">
         Total Administrator: {{ $users->count() }}
     </div>
-
 </body>
 </html>

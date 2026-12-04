@@ -7,15 +7,11 @@
 @section('content')
 
 <div class="admin-page-heading">
-
     <div>
         <p class="admin-eyebrow">MANAJEMEN DATA</p>
-
         <h1>Edit Brand</h1>
-
         <p>Perbarui informasi brand kuliner yang sudah terdaftar.</p>
     </div>
-
 </div>
 
 @include('admin.brands.form', [
@@ -24,5 +20,4 @@
     'brand' => $brand,
     'buttonText' => 'Simpan Perubahan'
 ])
-
 @endsection

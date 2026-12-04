@@ -6,13 +6,10 @@
 
 @section('content')
 
-<!-- Judul Dashboard -->
 <div class="admin-page-heading">
     <div>
         <p class="admin-eyebrow">OVERVIEW</p>
-
         <h1>Dashboard</h1>
-
         <p>
             Selamat datang kembali,
             <strong>{{ session('admin_name') }}</strong>.
@@ -25,10 +22,7 @@
     </div>
 </div>
 
-<!-- Statistik Dashboard -->
 <div class="row g-3">
-
-    <!-- Total Admin -->
     <div class="col-12 col-sm-6 col-xl-4">
         <div class="admin-stat-card">
             <div class="admin-stat-icon">
@@ -42,7 +36,6 @@
         </div>
     </div>
 
-    <!-- Total Brand -->
     <div class="col-12 col-sm-6 col-xl-4">
         <div class="admin-stat-card">
             <div class="admin-stat-icon">
@@ -56,7 +49,6 @@
         </div>
     </div>
 
-    <!-- Total Paket -->
     <div class="col-12 col-sm-6 col-xl-4">
         <div class="admin-stat-card">
             <div class="admin-stat-icon">
@@ -71,7 +63,6 @@
     </div>
 </div>
 
-<!-- Informasi Dashboard -->
 <div class="row mt-4">
     <div class="col-12">
         <div class="admin-info-card">

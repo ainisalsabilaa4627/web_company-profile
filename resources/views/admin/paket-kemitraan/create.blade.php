@@ -2,7 +2,6 @@
 
 @section('content')
 <div class="container-fluid">
-
     <div class="mb-4">
         <h3 class="fw-bold mb-1">Tambah Paket Kemitraan</h3>
         <p class="text-muted mb-0">Tambahkan paket kemitraan baru ke database MKI.</p>
@@ -10,23 +9,15 @@
 
     <div class="card border-0 shadow-sm">
         <div class="card-body p-4">
-
-            <form action="{{ route('admin.paket-kemitraan.store') }}"
-                  method="POST"
-                  enctype="multipart/form-data">
-
+            <form action="{{ route('admin.paket-kemitraan.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
-                {{-- Pilih Brand --}}
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Brand</label>
-                    <select name="brand_id"
-                            class="form-select @error('brand_id') is-invalid @enderror">
+                    <select name="brand_id" class="form-select @error('brand_id') is-invalid @enderror">
                         <option value="">-- Pilih Brand --</option>
-
                         @foreach($brands as $brand)
-                            <option value="{{ $brand->id }}"
-                                {{ old('brand_id') == $brand->id ? 'selected' : '' }}>
+                            <option value="{{ $brand->id }}" {{ old('brand_id') == $brand->id ? 'selected' : '' }}>
                                 {{ $brand->nama_brand }}
                             </option>
                         @endforeach
@@ -37,7 +28,6 @@
                     @enderror
                 </div>
 
-                {{-- Jenis Paket --}}
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Jenis Paket</label>
                     <input type="text"
@@ -51,7 +41,6 @@
                     @enderror
                 </div>
 
-                {{-- Label Hemat --}}
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Label Hemat</label>
                     <input type="text"
@@ -65,7 +54,6 @@
                     @enderror
                 </div>
 
-                {{-- Harga --}}
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-semibold">Harga Normal</label>
@@ -96,7 +84,6 @@
                     </div>
                 </div>
 
-                {{-- Deskripsi --}}
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Deskripsi Paket</label>
                     <textarea name="deskripsi_paket"
@@ -109,7 +96,6 @@
                     @enderror
                 </div>
 
-                {{-- Benefit --}}
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Benefit Paket</label>
                     <textarea name="benefit"
@@ -126,7 +112,6 @@
                     @enderror
                 </div>
 
-                {{-- Foto --}}
                 <div class="mb-4">
                     <label class="form-label fw-semibold">Foto Paket</label>
                     <input type="file"
@@ -143,22 +128,17 @@
                     @enderror
                 </div>
 
-                {{-- Tombol --}}
                 <div class="d-flex gap-2">
                     <button type="submit" class="btn btn-orange">
                         Simpan Paket
                     </button>
 
-                    <a href="{{ route('admin.paket-kemitraan.index') }}"
-                       class="btn btn-secondary">
+                    <a href="{{ route('admin.paket-kemitraan.index') }}" class="btn btn-secondary">
                         Kembali
                     </a>
                 </div>
-
             </form>
-
         </div>
     </div>
-
 </div>
 @endsection

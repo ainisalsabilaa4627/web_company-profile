@@ -1,5 +1,5 @@
-<form action="{{ $action }}" method="POST" enctype="multipart/form-data">
 
+<form action="{{ $action }}" method="POST" enctype="multipart/form-data">
     @csrf
 
     @if ($method !== 'POST')
@@ -7,18 +7,12 @@
     @endif
 
     <div class="card border-0 shadow-sm">
-
         <div class="card-header bg-white py-3">
-            <h6 class="fw-bold mb-0">
-                Informasi Brand
-            </h6>
+            <h6 class="fw-bold mb-0">Informasi Brand</h6>
         </div>
 
         <div class="card-body p-4">
-
-            <!-- Nama Brand -->
             <div class="mb-3">
-
                 <label class="form-label fw-semibold">
                     Nama Brand <span class="text-danger">*</span>
                 </label>
@@ -33,12 +27,9 @@
                 @error('nama_brand')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
-
             </div>
 
-            <!-- Kategori -->
             <div class="mb-3">
-
                 <label class="form-label fw-semibold">
                     Kategori <span class="text-danger">*</span>
                 </label>
@@ -46,7 +37,6 @@
                 <select name="kategori"
                         class="form-select @error('kategori') is-invalid @enderror"
                         required>
-
                     <option value="">Pilih Kategori</option>
 
                     @foreach ([
@@ -56,32 +46,23 @@
                         'Roti & Bakery',
                         'Kentang & Snack'
                     ] as $kategori)
-
                         <option value="{{ $kategori }}"
                             {{ old('kategori', $brand->kategori ?? '') == $kategori ? 'selected' : '' }}>
                             {{ $kategori }}
                         </option>
-
                     @endforeach
-
                 </select>
 
                 @error('kategori')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
-
             </div>
 
-            <!-- Foto Brand -->
             <div class="mb-3">
-
-                <label class="form-label fw-semibold">
-                    Foto Brand
-                </label>
+                <label class="form-label fw-semibold">Foto Brand</label>
 
                 @if (!empty($brand?->foto))
                     <div class="mb-2">
-
                         <img src="{{ asset($brand->foto) }}"
                              alt="{{ $brand->nama_brand }}"
                              width="120"
@@ -91,7 +72,6 @@
                         <div class="small text-secondary mt-1">
                             Foto saat ini
                         </div>
-
                     </div>
                 @endif
 
@@ -108,15 +88,10 @@
                 @error('foto')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
-
             </div>
 
-            <!-- Deskripsi Singkat -->
             <div class="mb-3">
-
-                <label class="form-label fw-semibold">
-                    Deskripsi Singkat
-                </label>
+                <label class="form-label fw-semibold">Deskripsi Singkat</label>
 
                 <textarea name="deskripsi_singkat"
                           rows="3"
@@ -126,15 +101,10 @@
                 @error('deskripsi_singkat')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
-
             </div>
 
-            <!-- Deskripsi Lengkap -->
             <div class="mb-3">
-
-                <label class="form-label fw-semibold">
-                    Deskripsi Lengkap
-                </label>
+                <label class="form-label fw-semibold">Deskripsi Lengkap</label>
 
                 <textarea name="deskripsi"
                           rows="5"
@@ -144,34 +114,21 @@
                 @error('deskripsi')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
-
             </div>
-
         </div>
 
-        <!-- Tombol -->
         <div class="card-footer bg-white p-3">
-
             <div class="d-flex justify-content-end gap-2">
-
                 <a href="{{ route('admin.brands.index') }}"
                    class="btn btn-outline-secondary">
-
                     Batal
-
                 </a>
 
                 <button type="submit" class="btn btn-orange">
-
                     <i class="bi bi-save me-1"></i>
                     {{ $buttonText }}
-
                 </button>
-
             </div>
-
         </div>
-
     </div>
-
 </form>

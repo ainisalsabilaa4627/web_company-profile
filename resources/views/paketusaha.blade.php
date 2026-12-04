@@ -27,38 +27,16 @@
             <button type="button"
                     class="category-filter-btn active"
                     data-category="all">
-                Semua <span>15</span>
+                Semua <span>{{ $brands->count() }}</span>
             </button>
 
-            <button type="button"
-                    class="category-filter-btn"
-                    data-category="Ayam & Olahan Ayam">
-                Ayam & Olahan Ayam <span>6</span>
-            </button>
-
-            <button type="button"
-                    class="category-filter-btn"
-                    data-category="Jajanan & Camilan">
-                Jajanan & Camilan <span>4</span>
-            </button>
-
-            <button type="button"
-                    class="category-filter-btn"
-                    data-category="Kentang & Snack">
-                Kentang & Snack <span>2</span>
-            </button>
-
-            <button type="button"
-                    class="category-filter-btn"
-                    data-category="Minuman">
-                Minuman <span>2</span>
-            </button>
-
-            <button type="button"
-                    class="category-filter-btn"
-                    data-category="Roti & Bakery">
-                Roti & Bakery <span>1</span>
-            </button>
+            @foreach ($brands->groupBy('kategori') as $kategori => $brandKategori)
+                <button type="button"
+                        class="category-filter-btn"
+                        data-category="{{ $kategori }}">
+                    {{ $kategori }} <span>{{ $brandKategori->count() }}</span>
+                </button>
+            @endforeach
 
         </div>
     </div>

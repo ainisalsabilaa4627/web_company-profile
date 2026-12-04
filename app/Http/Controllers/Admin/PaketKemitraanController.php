@@ -24,23 +24,21 @@ class PaketKemitraanController extends Controller
 
             $query->where(function ($q) use ($search) {
                 $q->where('jenis_paket', 'like', "%{$search}%")
-                ->orWhereHas('brand', function ($brandQuery) use ($search) {
-                    $brandQuery->where('nama_brand', 'like', "%{$search}%");
-                });
+                    ->orWhereHas('brand', function ($brandQuery) use ($search) {
+                        $brandQuery->where('nama_brand', 'like', "%{$search}%");
+                    });
             });
-
-            // AJAX: tampilkan seluruh hasil pencarian
-            if ($request->ajax()) {
-                $paketKemitraans = $query->get();
-
-                return view(
-                    'admin.paket-kemitraan.partials.table',
-                    compact('paketKemitraans')
-                );
-            }
         }
 
-        // Tampilan biasa: tetap menggunakan pagination
+        if ($request->ajax() && $request->filled('search')) {
+            $paketKemitraans = $query->get();
+
+            return view(
+                'admin.paket-kemitraan.partials.table',
+                compact('paketKemitraans')
+            );
+        }
+
         $paketKemitraans = $query->paginate(10)->withQueryString();
 
         return view('admin.paket-kemitraan.index', compact('paketKemitraans'));
@@ -186,7 +184,7 @@ class PaketKemitraanController extends Controller
             ->get();
 
         $pdf = Pdf::loadView('admin.paket-kemitraan.pdf', [
-            'paketKemitraans' => $paketKemitraans
+            'paketKemitraans' => $paketKemitraans,
         ])->setPaper('a4', 'landscape');
 
         return $pdf->download('laporan-paket-kemitraan.pdf');

@@ -12,43 +12,23 @@ use Illuminate\Support\Str;
 class BrandController extends Controller
 {
     // Menampilkan daftar brand
-    public function index()
+    public function index(Request $request)
     {
-        $brands = Brand::orderBy('nama_brand')->paginate(10);
+        $search = $request->search;
 
-        return view('admin.brands.index', compact('brands'));
-    }
+        $brands = Brand::when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('nama_brand', 'like', "%{$search}%")
+                ->orWhere('kategori', 'like', "%{$search}%")
+                ->orWhere('deskripsi_singkat', 'like', "%{$search}%")
+                ->orWhere('deskripsi', 'like', "%{$search}%");
+            });
+        })
+        ->latest()
+        ->paginate(10)
+        ->withQueryString();
 
-    // Menampilkan form tambah brand
-    public function create()
-    {
-        return view('admin.brands.create');
-    }
-
-    // Menyimpan brand baru
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'nama_brand' => 'required|string|max:255',
-            'kategori' => 'required|string|max:100',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'deskripsi_singkat' => 'nullable|string',
-            'deskripsi' => 'nullable|string',
-        ]);
-
-        $validated['slug'] = $this->makeUniqueSlug(
-            $validated['nama_brand']
-        );
-
-        if ($request->hasFile('foto')) {
-            $validated['foto'] = $this->storeFoto($request);
-        }
-
-        Brand::create($validated);
-
-        return redirect()
-            ->route('admin.brands.index')
-            ->with('success', 'Brand berhasil ditambahkan.');
+        return view('admin.brands.index', compact('brands', 'search'));
     }
 
     // Menampilkan form edit brand

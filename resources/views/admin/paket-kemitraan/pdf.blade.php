@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <title>Laporan Data Paket Kemitraan MKI</title>
@@ -62,7 +61,6 @@
 </head>
 
 <body>
-
     <div class="header">
         <h2>PT MASTER KULINER INDONESIA</h2>
         <p>LAPORAN DATA PAKET KEMITRAAN</p>
@@ -85,24 +83,11 @@
             @forelse ($paketKemitraans as $paket)
                 <tr>
                     <td class="center">{{ $loop->iteration }}</td>
-
-                    <td>
-                        {{ $paket->brand->nama_brand ?? '-' }}
-                    </td>
-
+                    <td>{{ $paket->brand->nama_brand ?? '-' }}</td>
                     <td>{{ $paket->jenis_paket }}</td>
-
-                    <td>
-                        Rp {{ number_format($paket->harga_normal, 0, ',', '.') }}
-                    </td>
-
-                    <td>
-                        Rp {{ number_format($paket->harga_promo, 0, ',', '.') }}
-                    </td>
-
-                    <td>
-                        {{ $paket->label_hemat ?? '-' }}
-                    </td>
+                    <td>Rp {{ number_format($paket->harga_normal, 0, ',', '.') }}</td>
+                    <td>Rp {{ number_format($paket->harga_promo, 0, ',', '.') }}</td>
+                    <td>{{ $paket->label_hemat ?? '-' }}</td>
                 </tr>
             @empty
                 <tr>
@@ -119,6 +104,5 @@
         <br>
         PT Master Kuliner Indonesia
     </div>
-
 </body>
 </html>
