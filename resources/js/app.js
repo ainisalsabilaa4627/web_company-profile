@@ -1,1 +1,1 @@
-// File JavaScript untuk kebutuhan build Vite Laravel
+// Entry point Vite
