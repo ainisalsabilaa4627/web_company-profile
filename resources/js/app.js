@@ -1,0 +1,1 @@
+// File JavaScript untuk kebutuhan build Vite Laravel
