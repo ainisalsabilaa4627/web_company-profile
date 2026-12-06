@@ -20,22 +20,11 @@ class AdminDashboardController extends Controller
 
         $totalPaket = PaketKemitraan::count();
 
-        $totalProduk = Product::count();
-
-        $totalArtikel = Article::count();
-
-        $totalGaleri = Gallery::count();
-
-        $totalProfil = CompanyProfile::count();
 
         return view('admin.dashboard', compact(
             'totalAdmin',
             'totalBrand',
-            'totalPaket',
-            'totalProduk',
-            'totalArtikel',
-            'totalGaleri',
-            'totalProfil'
+            'totalPaket'
         ));
     }
 }
