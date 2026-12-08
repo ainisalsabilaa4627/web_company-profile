@@ -175,29 +175,24 @@ document.addEventListener('DOMContentLoaded', function () {
         const keyword = this.value.trim();
 
         timer = setTimeout(function () {
-            fetch(`{{ route('admin.paket-kemitraan.index') }}?search=${encodeURIComponent(keyword)}`)
-                .then(response => response.text())
-                .then(html => {
-                    if (keyword === '') {
-                        window.location.reload();
-                        return;
-                    }
+            if (keyword === '') {
+                window.location.reload();
+                return;
+            }
 
-                    const parser = new DOMParser();
-                    const doc = parser.parseFromString(html, 'text/html');
-                    const rows = doc.querySelectorAll('tbody tr');
-
-                    tableBody.innerHTML = '';
-
-                    rows.forEach(row => {
-                        tableBody.appendChild(row);
-                    });
-
-                    pagination.style.display = 'none';
-                })
-                .catch(error => {
-                    console.error('Search error:', error);
-                });
+            fetch(`{{ route('admin.paket-kemitraan.index') }}?search=${encodeURIComponent(keyword)}`, {
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.text())
+            .then(html => {
+                tableBody.innerHTML = html;
+                pagination.style.display = 'none';
+            })
+            .catch(error => {
+                console.error('Search error:', error);
+            });
         }, 300);
     });
 });
