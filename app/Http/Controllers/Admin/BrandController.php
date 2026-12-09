@@ -31,6 +31,12 @@ class BrandController extends Controller
         return view('admin.brands.index', compact('brands', 'search'));
     }
 
+    // Menampilkan form tambah brand
+    public function create()
+    {
+        return view('admin.brands.create');
+    }
+
     // Menampilkan form edit brand
     public function edit(Brand $brand)
     {
