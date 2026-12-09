@@ -37,6 +37,35 @@ class BrandController extends Controller
         return view('admin.brands.create');
     }
 
+    public function store(Request $request)
+    {
+        $request->validate([
+            'nama_brand' => 'required|string|max:255',
+            'kategori' => 'required|string|max:255',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'deskripsi_singkat' => 'nullable|string',
+            'deskripsi' => 'nullable|string',
+        ]);
+
+        $slug = $this->makeUniqueSlug($request->nama_brand);
+
+       $foto = $request->hasFile('foto')
+        ? $this->storeFoto($request)
+        : null;
+
+        Brand::create([
+            'nama_brand' => $request->nama_brand,
+            'slug' => $slug,
+            'kategori' => $request->kategori,
+            'foto' => $foto,
+            'deskripsi_singkat' => $request->deskripsi_singkat,
+            'deskripsi' => $request->deskripsi,
+        ]);
+
+        return redirect()
+            ->route('admin.brands.index')
+            ->with('success', 'Brand berhasil ditambahkan.');
+    }
     // Menampilkan form edit brand
     public function edit(Brand $brand)
     {

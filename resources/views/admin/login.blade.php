@@ -68,6 +68,13 @@
                 >
             </div>
 
+            <div class="mb-3" style="font-size: 11px; color: #999; text-align: center;">
+                <small>
+                    Demo Login<br>
+                    Email : adminmki@gmail.com | Password : MKIadmin2026
+                </small>
+            </div>
+
             <button type="submit" class="admin-login-button">
                 Login
             </button>
